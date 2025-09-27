@@ -11,8 +11,12 @@ class TagFactory extends Factory
 
     public function definition(): array
     {
+        // Use Faker with English locale
+        $faker = \Faker\Factory::create('en_US');
+
         return [
-            'name' => $this->faker->unique()->word(),
+            // Generate a single realistic English word
+            'name' => $faker->unique()->words(1, true),
         ];
     }
 }

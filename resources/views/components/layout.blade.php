@@ -22,6 +22,10 @@
     <main class="mt-6 px-4">
         {{ $slot }}
     </main>
+    <a href="/jobs/create"
+   class="bg-green-600 text-white px-3 py-2 rounded hover:bg-green-500">
+    + Create Job
+</a>
 
 </body>
 </html>

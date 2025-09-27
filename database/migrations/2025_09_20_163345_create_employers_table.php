@@ -9,6 +9,7 @@ return new class extends Migration {
     {
         Schema::create('employers', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete(); // 👈 Linked to users table
             $table->string('name');
             $table->timestamps();
         });

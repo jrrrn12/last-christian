@@ -2,26 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Job;
 use Illuminate\Http\Request;
 
 class JobsController extends Controller
 {
-    private $jobs = [
-        ['id' => 1, 'title' => 'Web Developer', 'description' => 'Build websites using Laravel'],
-        ['id' => 2, 'title' => 'Mobile App Developer', 'description' => 'Develop Android & iOS apps'],
-        ['id' => 3, 'title' => 'UI/UX Designer', 'description' => 'Design user interfaces and experiences'],
-    ];
-
     public function index()
     {
-        $jobs = $this->jobs;
+        $jobs = Job::with(['employer', 'tags'])->paginate(10);
+
         return view('jobs', compact('jobs'));
     }
 
     public function show($id)
     {
-        $job = collect($this->jobs)->firstWhere('id', $id);
-        if (!$job) abort(404, 'Job not found');
+        $job = Job::with(['employer', 'tags'])->findOrFail($id);
+
         return view('job', compact('job'));
     }
 }

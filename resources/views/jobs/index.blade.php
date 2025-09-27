@@ -12,7 +12,9 @@
             </div>
             <div class="mt-2">
                 @foreach($job->tags as $tag)
-                <span class="bg-gray-200 text-gray-700 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">{{ $tag->name }}</span>
+                <span class="bg-gray-200 text-gray-700 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">
+                    {{ $tag->name }}
+                </span>
                 @endforeach
             </div>
             <div class="mt-4">
@@ -20,5 +22,9 @@
             </div>
         </div>
         @endforeach
+    </div>
+
+    <div class="mt-8">
+        {{ $jobs->links() }}
     </div>
 </x-layout>
