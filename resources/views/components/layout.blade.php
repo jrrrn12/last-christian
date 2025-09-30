@@ -12,6 +12,8 @@
         <div class="flex justify-center space-x-4">
             <a href="/" class="bg-blue-600 text-white rounded-md px-4 py-2 hover:bg-blue-500">Home</a>
             <a href="/jobs" class="bg-blue-600 text-white rounded-md px-4 py-2 hover:bg-blue-500">Jobs</a>
+            <a href="/jobs/create" class="bg-green-600 text-white rounded-md px-4 py-2 hover:bg-green-500">+ Create Job</a>
+            <a href="/contact" class="bg-purple-600 text-white rounded-md px-4 py-2 hover:bg-purple-500">Contact</a>
         </div>
     </nav>
 
@@ -22,10 +24,6 @@
     <main class="mt-6 px-4">
         {{ $slot }}
     </main>
-    <a href="/jobs/create"
-   class="bg-green-600 text-white px-3 py-2 rounded hover:bg-green-500">
-    + Create Job
-</a>
 
 </body>
 </html>
